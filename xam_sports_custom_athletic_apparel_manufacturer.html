@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XAM Sports | Custom Athletic Apparel & Teamwear Manufacturer — Sialkot</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Barlow Condensed for athletic industrial display typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Barlow Condensed"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0B0D',
+            charcoal: '#121418',
+            gunmetal: '#1A1D23',
+            slateMetal: '#262A33',
+            bronze: {
+              light: '#D99B66',
+              DEFAULT: '#B87333',
+              dark: '#8C5220',
+            },
+            silver: {
+              light: '#E2E5EB',
+              DEFAULT: '#A1A8B3',
+              dark: '#636B78',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle brushed-metal background texture */
+    .brushed-metal {
+      background-color: #0A0B0D;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        radial-gradient(circle at 20% 0%, rgba(184, 115, 51, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(161, 168, 179, 0.08), transparent 40%);
+    }
+
+    .card-metal {
+      background: linear-gradient(145deg, rgba(26, 29, 35, 0.95), rgba(16, 18, 22, 0.98));
+      border: 1px solid rgba(161, 168, 179, 0.14);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-metal:hover {
+      border-color: rgba(184, 115, 51, 0.55);
+      box-shadow: 0 18px 40px -12px rgba(184, 115, 51, 0.18);
+    }
+
+    .text-bronze-gradient {
+      background: linear-gradient(135deg, #F0C49A 0%, #B87333 55%, #8C5220 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-bronze {
+      background: linear-gradient(135deg, #C98242 0%, #9E5E24 100%);
+      border: 1px solid rgba(240, 196, 154, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-bronze:hover {
+      background: linear-gradient(135deg, #D99B66 0%, #B87333 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px -6px rgba(184, 115, 51, 0.55);
+    }
+
+    /* Filter tab transition */
+    .product-card {
+      transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card.hidden-card {
+      display: none;
+    }
+
+    /* Subtle grid lines for industrial feel */
+    .industrial-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="brushed-metal text-white font-sans antialiased selection:bg-bronze selection:text-white overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full backdrop-blur-md bg-obsidian/85 border-b border-silver/15 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Wordmark -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-bronze-light via-bronze to-bronze-dark p-[1px] shadow-lg">
+            <div class="w-full h-full bg-obsidian rounded-lg flex items-center justify-center">
+              <span class="font-display font-extrabold text-xl tracking-tighter text-bronze-light">X</span>
+            </div>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-extrabold text-2xl tracking-[0.14em] text-white group-hover:text-bronze-light transition-colors">
+              XAM <span class="text-bronze-light">SPORTS</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.28em] text-silver mt-0.5">Sialkot • Pakistan</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-silver-light">
+          <a href="#capabilities" class="hover:text-bronze-light transition-colors">Capabilities</a>
+          <a href="#products" class="hover:text-bronze-light transition-colors">Products</a>
+          <a href="#process" class="hover:text-bronze-light transition-colors">Process</a>
+          <a href="#about" class="hover:text-bronze-light transition-colors">About</a>
+          <a href="#contact" class="hover:text-bronze-light transition-colors">Contact</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white btn-bronze">
+            Request a Quote
+          </a>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-silver/20 bg-gunmetal/80 text-silver-light hover:text-white hover:border-bronze/50 transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal/98 border-t border-silver/15 px-4 py-5 space-y-3">
+      <a href="#capabilities" class="block px-3 py-2.5 rounded-lg text-silver-light hover:bg-gunmetal hover:text-bronze-light transition-colors mobile-link">Capabilities</a>
+      <a href="#products" class="block px-3 py-2.5 rounded-lg text-silver-light hover:bg-gunmetal hover:text-bronze-light transition-colors mobile-link">Products</a>
+      <a href="#process" class="block px-3 py-2.5 rounded-lg text-silver-light hover:bg-gunmetal hover:text-bronze-light transition-colors mobile-link">Process</a>
+      <a href="#about" class="block px-3 py-2.5 rounded-lg text-silver-light hover:bg-gunmetal hover:text-bronze-light transition-colors mobile-link">About</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-lg text-silver-light hover:bg-gunmetal hover:text-bronze-light transition-colors mobile-link">Contact</a>
+      <a href="#contact" class="block text-center mt-3 px-5 py-3 rounded-lg text-sm font-semibold text-white btn-bronze mobile-link">Request a Quote</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden industrial-grid border-b border-silver/10">
+      <!-- Ambient Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-bronze/15 blur-[130px] rounded-full"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 lg:pt-28 lg:pb-28">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gunmetal/90 border border-bronze/40 text-xs font-semibold uppercase tracking-[0.2em] text-bronze-light">
+              <span class="w-2 h-2 rounded-full bg-bronze-light animate-pulse"></span>
+              Direct Factory Manufacturing • Sialkot, PK
+            </div>
+
+            <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] tracking-tight text-white">
+              Precision <span class="text-bronze-gradient">Custom Teamwear</span> & Private-Label Apparel
+            </h1>
+
+            <p class="text-base sm:text-lg text-silver leading-relaxed max-w-2xl">
+              From pro-grade American football jerseys and breathable baseball mesh to heavyweight enzyme-wash fleece—XAM Sports engineers custom athletic uniforms and streetwear built to spec for global brands, leagues, and academies.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-sm font-bold uppercase tracking-wider text-white btn-bronze">
+                Request a Quote
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#products" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-sm font-bold uppercase tracking-wider text-silver-light bg-gunmetal/80 border border-silver/25 hover:border-bronze/60 hover:text-white transition-all">
+                Explore Products
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual Feature Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden card-metal p-2">
+              <div class="relative rounded-xl overflow-hidden aspect-[4/5] bg-charcoal">
+                <img
+                  src="https://placehold.co/800x1000/14161B/D99B66?text=XAM+SPORTS+TEAMWEAR"
+                  onerror="this.src='https://placehold.co/800x1000/14161B/FFFFFF?text=XAM+SPORTS';"
+                  alt="Custom Athletic Teamwear Manufacturing"
+                  class="w-full h-full object-cover opacity-85"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+                <div class="absolute bottom-0 inset-x-0 p-6 space-y-2">
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-bronze-light">Export-Ready Standards</p>
+                  <p class="font-display font-bold text-2xl text-white uppercase tracking-wide">Cut & Sew • Sublimation • Embroidery</p>
+                  <p class="text-xs text-silver">Serving North America, Europe, UK & Australia with DHL / FedEx air & sea freight.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Factory Highlights Strip -->
+        <div id="capabilities" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-16 pt-12 border-t border-silver/15">
+          <div class="card-metal rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-bronze/15 border border-bronze/40 flex items-center justify-center shrink-0 text-bronze-light">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white">Custom Tech Packs</h3>
+              <p class="text-sm text-silver mt-1">Full OEM/ODM execution with Pantone color matching, custom sizing grades, and branded woven labels.</p>
+            </div>
+          </div>
+
+          <div class="card-metal rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-bronze/15 border border-bronze/40 flex items-center justify-center shrink-0 text-bronze-light">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white">Low MOQ Options</h3>
+              <p class="text-sm text-silver mt-1">Flexible minimums tailored for emerging streetwear labels, private-label drops, and youth sports academies.</p>
+            </div>
+          </div>
+
+          <div class="card-metal rounded-2xl p-6 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-bronze/15 border border-bronze/40 flex items-center justify-center shrink-0 text-bronze-light">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white">Worldwide Shipping</h3>
+              <p class="text-sm text-silver mt-1">Reliable door-to-door global dispatch with tracked air express and consolidated bulk sea freight.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PRODUCT CATALOG / CAPABILITIES GRID ==================== -->
+    <section id="products" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light mb-2">Manufacturing Catalog</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight text-white">
+            Engineered For <span class="text-bronze-gradient">Performance & Style</span>
+          </h2>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div id="filter-tabs" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-bronze text-white border border-bronze-light/50 transition-all">
+            All
+          </button>
+          <button data-filter="teamwear" class="filter-btn px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-gunmetal text-silver-light border border-silver/20 hover:border-bronze/50 transition-all">
+            Teamwear
+          </button>
+          <button data-filter="apparel" class="filter-btn px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-gunmetal text-silver-light border border-silver/20 hover:border-bronze/50 transition-all">
+            Apparel & Streetwear
+          </button>
+          <button data-filter="accessories" class="filter-btn px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-gunmetal text-silver-light border border-silver/20 hover:border-bronze/50 transition-all">
+            Accessories
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Card 1: American Football & Flag Football Jerseys -->
+        <article class="product-card card-metal rounded-2xl overflow-hidden flex flex-col" data-category="teamwear">
+          <div class="relative aspect-[4/3] overflow-hidden bg-charcoal">
+            <img
+              src="https://placehold.co/800x600/181B22/D99B66?text=Football+Jerseys"
+              onerror="this.src='https://placehold.co/800x600/181B22/FFFFFF?text=Football+Jerseys';"
+              alt="American Football and Flag Football Jerseys"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-obsidian/85 text-bronze-light border border-bronze/40">
+              Teamwear
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">
+                American Football & Flag Football Jerseys
+              </h3>
+              <p class="text-sm text-silver mt-2 leading-relaxed">
+                Reinforced tackle-twill or fully sublimated stretch mesh builds with heavy-duty triple-needle stitching, custom collar ribbings, and breathable side gussets.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-silver/10 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-silver">MOQ: Flexible</span>
+              <a href="#contact" class="text-xs font-bold uppercase tracking-wider text-bronze-light hover:text-white transition-colors">Inquire →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Baseball Mesh & Custom Team Uniforms -->
+        <article class="product-card card-metal rounded-2xl overflow-hidden flex flex-col" data-category="teamwear">
+          <div class="relative aspect-[4/3] overflow-hidden bg-charcoal">
+            <img
+              src="https://placehold.co/800x600/181B22/E2E5EB?text=Baseball+Uniforms"
+              onerror="this.src='https://placehold.co/800x600/181B22/FFFFFF?text=Baseball+Uniforms';"
+              alt="Baseball Mesh and Custom Team Uniforms"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-obsidian/85 text-bronze-light border border-bronze/40">
+              Teamwear
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">
+                Baseball Mesh & Custom Team Uniforms
+              </h3>
+              <p class="text-sm text-silver mt-2 leading-relaxed">
+                Moisture-wicking button-down jerseys, full-mesh training tops, and articulated pants with custom tackle-twill numbers, piping, and chenille patches.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-silver/10 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-silver">Full Sublimation / Cut & Sew</span>
+              <a href="#contact" class="text-xs font-bold uppercase tracking-wider text-bronze-light hover:text-white transition-colors">Inquire →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Enzyme-Wash Hoodies & Fleece -->
+        <article class="product-card card-metal rounded-2xl overflow-hidden flex flex-col" data-category="apparel">
+          <div class="relative aspect-[4/3] overflow-hidden bg-charcoal">
+            <img
+              src="https://placehold.co/800x600/181B22/D99B66?text=Enzyme-Wash+Fleece"
+              onerror="this.src='https://placehold.co/800x600/181B22/FFFFFF?text=Enzyme-Wash+Fleece';"
+              alt="Enzyme-Wash Hoodies and Fleece"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-obsidian/85 text-silver-light border border-silver/30">
+              Apparel & Streetwear
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">
+                Enzyme-Wash Hoodies & Fleece
+              </h3>
+              <p class="text-sm text-silver mt-2 leading-relaxed">
+                Heavyweight 380–520 GSM French terry and brushed fleece featuring vintage enzyme washes, drop-shoulder boxy fits, puff print, and 3D embroidery.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-silver/10 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-silver">380–520 GSM</span>
+              <a href="#contact" class="text-xs font-bold uppercase tracking-wider text-bronze-light hover:text-white transition-colors">Inquire →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Custom Skirts & Activewear -->
+        <article class="product-card card-metal rounded-2xl overflow-hidden flex flex-col" data-category="apparel">
+          <div class="relative aspect-[4/3] overflow-hidden bg-charcoal">
+            <img
+              src="https://placehold.co/800x600/181B22/E2E5EB?text=Custom+Activewear"
+              onerror="this.src='https://placehold.co/800x600/181B22/FFFFFF?text=Custom+Activewear';"
+              alt="Custom Skirts and Activewear"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-obsidian/85 text-silver-light border border-silver/30">
+              Apparel & Streetwear
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">
+                Custom Skirts & Activewear
+              </h3>
+              <p class="text-sm text-silver mt-2 leading-relaxed">
+                Four-way stretch pleated athletic skirts, compression sets, and studio wear crafted with flatlock seams and high-density heat-transfer branding.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-silver/10 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-silver">4-Way Stretch Fabrics</span>
+              <a href="#contact" class="text-xs font-bold uppercase tracking-wider text-bronze-light hover:text-white transition-colors">Inquire →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Private-Label & Straw Hats -->
+        <article class="product-card card-metal rounded-2xl overflow-hidden flex flex-col" data-category="accessories">
+          <div class="relative aspect-[4/3] overflow-hidden bg-charcoal">
+            <img
+              src="https://placehold.co/800x600/181B22/D99B66?text=Private-Label+Hats"
+              onerror="this.src='https://placehold.co/800x600/181B22/FFFFFF?text=Private-Label+Hats';"
+              alt="Private-Label and Straw Hats"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-obsidian/85 text-bronze-light border border-bronze/40">
+              Accessories
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">
+                Private-Label & Straw Hats
+              </h3>
+              <p class="text-sm text-silver mt-2 leading-relaxed">
+                Custom-molded lifeguard straw hats with printed under-brims, structured dad caps, and woven patch headwear ready for retail shelf presentation.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-silver/10 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-silver">Custom Under-Brim Prints</span>
+              <a href="#contact" class="text-xs font-bold uppercase tracking-wider text-bronze-light hover:text-white transition-colors">Inquire →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: Custom CTA Card -->
+        <article class="product-card rounded-2xl border border-dashed border-bronze/50 bg-gradient-to-br from-gunmetal/60 to-obsidian p-8 flex flex-col items-center justify-center text-center space-y-4" data-category="all">
+          <div class="w-14 h-14 rounded-2xl bg-bronze/15 border border-bronze/40 flex items-center justify-center text-bronze-light">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v16m8-8H4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">Have a Custom Tech Pack?</h3>
+          <p class="text-sm text-silver max-w-xs">
+            Send us your CAD sketches, measurements, or reference garments for rapid prototyping and factory costing.
+          </p>
+          <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-white btn-bronze">
+            Start a Project
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MANUFACTURING PROCESS ==================== -->
+    <section id="process" class="py-24 bg-charcoal/70 border-y border-silver/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light mb-2">Production Workflow</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight text-white">
+            From Concept to <span class="text-bronze-gradient">Global Dispatch</span>
+          </h2>
+          <p class="text-sm sm:text-base text-silver mt-3">
+            A transparent, milestone-driven 4-step pipeline designed for reliability, speed, and repeatable bulk quality.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          <!-- Step 1 -->
+          <div class="card-metal rounded-2xl p-7 relative">
+            <span class="font-display font-extrabold text-5xl text-bronze/25 absolute top-5 right-6 select-none">01</span>
+            <div class="w-10 h-10 rounded-lg bg-bronze/15 border border-bronze/40 flex items-center justify-center text-bronze-light font-display font-bold text-lg mb-5">1</div>
+            <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white mb-2">Tech Pack & Design</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              Submit your artwork, measurements, and trim details. Our pattern makers finalize digital mockups and grading specs before cutting begins.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="card-metal rounded-2xl p-7 relative">
+            <span class="font-display font-extrabold text-5xl text-bronze/25 absolute top-5 right-6 select-none">02</span>
+            <div class="w-10 h-10 rounded-lg bg-bronze/15 border border-bronze/40 flex items-center justify-center text-bronze-light font-display font-bold text-lg mb-5">2</div>
+            <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white mb-2">Fabric & Color Matching</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              We source performance knits, mesh, or heavyweight fleece and calibrate dyes with Pantone precision so every panel stays true to your brand.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="card-metal rounded-2xl p-7 relative">
+            <span class="font-display font-extrabold text-5xl text-bronze/25 absolute top-5 right-6 select-none">03</span>
+            <div class="w-10 h-10 rounded-lg bg-bronze/15 border border-bronze/40 flex items-center justify-center text-bronze-light font-display font-bold text-lg mb-5">3</div>
+            <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white mb-2">Sampling & Approval</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              Physical pre-production samples are stitched, washed, and photographed for your inspection—ensuring fit, hand-feel, and branding perfection.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="card-metal rounded-2xl p-7 relative">
+            <span class="font-display font-extrabold text-5xl text-bronze/25 absolute top-5 right-6 select-none">04</span>
+            <div class="w-10 h-10 rounded-lg bg-bronze/15 border border-bronze/40 flex items-center justify-center text-bronze-light font-display font-bold text-lg mb-5">4</div>
+            <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white mb-2">Bulk Production & Dispatch</h3>
+            <p class="text-sm text-silver leading-relaxed">
+              Multi-stage QC checks cover stitching, sizing, and packaging before your order is individually polybagged and shipped worldwide.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ABOUT XAM SPORTS ==================== -->
+    <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light">About XAM Sports</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight text-white">
+            Sialkot Craftsmanship. <span class="text-bronze-gradient">Global Scale.</span>
+          </h2>
+          <p class="text-silver leading-relaxed">
+            Rooted in Sialkot, Pakistan—the world's historic capital of sportswear and athletic equipment—<strong class="text-white">XAM Sports</strong> combines generations of cut-and-sew mastery with modern sublimation, embroidery, and garment-washing technology.
+          </p>
+          <p class="text-silver leading-relaxed">
+            We partner directly with international apparel brands, collegiate programs, and sports academies who demand consistent sizing, reinforced seam durability, and responsive communication from sample room to final delivery.
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 pt-4">
+            <div class="card-metal rounded-xl p-4 text-center">
+              <p class="font-display font-extrabold text-3xl text-bronze-light">100%</p>
+              <p class="text-[11px] uppercase tracking-wider text-silver mt-1">In-House QC</p>
+            </div>
+            <div class="card-metal rounded-xl p-4 text-center">
+              <p class="font-display font-extrabold text-3xl text-bronze-light">PMS</p>
+              <p class="text-[11px] uppercase tracking-wider text-silver mt-1">Color Match</p>
+            </div>
+            <div class="card-metal rounded-xl p-4 text-center">
+              <p class="font-display font-extrabold text-3xl text-bronze-light">Global</p>
+              <p class="text-[11px] uppercase tracking-wider text-silver mt-1">Air & Sea</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="card-metal rounded-2xl p-2">
+            <div class="rounded-xl overflow-hidden aspect-[16/10] bg-charcoal relative">
+              <img
+                src="https://placehold.co/960x600/14161B/D99B66?text=Sialkot+Production+Floor"
+                onerror="this.src='https://placehold.co/960x600/14161B/FFFFFF?text=XAM+Sports+Factory';"
+                alt="XAM Sports Sialkot Production Craftsmanship"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-tr from-obsidian/80 via-transparent to-bronze/10"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIVE QUOTE / INQUIRY FORM ==================== -->
+    <section id="contact" class="py-24 bg-charcoal/80 border-t border-silver/10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-bronze-light mb-2">Start Manufacturing</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight text-white">
+            Request a <span class="text-bronze-gradient">Factory Quote</span>
+          </h2>
+          <p class="text-sm sm:text-base text-silver mt-3">
+            Share your project scope, target quantities, and fabric preferences. Our export desk responds within 24 hours.
+          </p>
+        </div>
+
+        <div class="card-metal rounded-2xl p-6 sm:p-10">
+          <!-- Form -->
+          <form id="quote-form" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-silver-light mb-2">Full Name *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="Alex Mercer"
+                  class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-silver/20 text-white placeholder-silver-dark focus:outline-none focus:border-bronze focus:ring-1 focus:ring-bronze transition-colors"
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-silver-light mb-2">Email Address *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="alex@brand.com"
+                  class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-silver/20 text-white placeholder-silver-dark focus:outline-none focus:border-bronze focus:ring-1 focus:ring-bronze transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="brand" class="block text-xs font-semibold uppercase tracking-wider text-silver-light mb-2">Brand / Team Name *</label>
+                <input
+                  type="text"
+                  id="brand"
+                  name="brand"
+                  required
+                  placeholder="Apex Athletics"
+                  class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-silver/20 text-white placeholder-silver-dark focus:outline-none focus:border-bronze focus:ring-1 focus:ring-bronze transition-colors"
+                />
+              </div>
+              <div>
+                <label for="category" class="block text-xs font-semibold uppercase tracking-wider text-silver-light mb-2">Product Category *</label>
+                <select
+                  id="category"
+                  name="category"
+                  required
+                  class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-silver/20 text-white focus:outline-none focus:border-bronze focus:ring-1 focus:ring-bronze transition-colors"
+                >
+                  <option value="" disabled selected>Select a category</option>
+                  <option value="American Football & Flag Football Jerseys">American Football & Flag Football Jerseys</option>
+                  <option value="Baseball Mesh & Custom Team Uniforms">Baseball Mesh & Custom Team Uniforms</option>
+                  <option value="Enzyme-Wash Hoodies & Fleece">Enzyme-Wash Hoodies & Fleece</option>
+                  <option value="Custom Skirts & Activewear">Custom Skirts & Activewear</option>
+                  <option value="Private-Label & Straw Hats">Private-Label & Straw Hats</option>
+                  <option value="Other Custom Apparel">Other Custom Apparel</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="quantity" class="block text-xs font-semibold uppercase tracking-wider text-silver-light mb-2">Estimated Quantity *</label>
+              <input
+                type="text"
+                id="quantity"
+                name="quantity"
+                required
+                placeholder="e.g., 50 – 100 pcs (mixed sizes)"
+                class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-silver/20 text-white placeholder-silver-dark focus:outline-none focus:border-bronze focus:ring-1 focus:ring-bronze transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="details" class="block text-xs font-semibold uppercase tracking-wider text-silver-light mb-2">Project / Tech Pack Details *</label>
+              <textarea
+                id="details"
+                name="details"
+                rows="4"
+                required
+                placeholder="Tell us about fabric GSM, Pantone colors, embroidery/sublimation details, target delivery date, or links to your tech pack..."
+                class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-silver/20 text-white placeholder-silver-dark focus:outline-none focus:border-bronze focus:ring-1 focus:ring-bronze transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-4 rounded-xl text-sm font-bold uppercase tracking-wider text-white btn-bronze"
+            >
+              Submit Quote Request
+            </button>
+          </form>
+
+          <!-- Clean Confirmation State -->
+          <div id="quote-confirmation" class="hidden text-center py-10 space-y-5">
+            <div class="w-16 h-16 mx-auto rounded-full bg-bronze/20 border border-bronze-light flex items-center justify-center text-bronze-light">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-3xl uppercase tracking-wide text-white">Quote Request Received</h3>
+            <p class="text-silver max-w-md mx-auto text-sm leading-relaxed">
+              Thank you, <span id="confirm-name" class="text-white font-semibold"></span>! Our Sialkot export team has received your inquiry for <span id="confirm-category" class="text-bronze-light font-semibold"></span> and will reply to <span id="confirm-email" class="text-white font-semibold"></span> within 24 hours.
+            </p>
+            <button
+              id="reset-form-btn"
+              type="button"
+              class="inline-flex items-center justify-center px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-silver-light bg-gunmetal border border-silver/25 hover:border-bronze/60 hover:text-white transition-colors"
+            >
+              Send Another Inquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-silver/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+        <!-- Brand Info -->
+        <div class="space-y-3">
+          <div class="font-display font-extrabold text-2xl tracking-[0.14em] text-white">
+            XAM <span class="text-bronze-light">SPORTS</span>
+          </div>
+          <p class="text-sm text-silver max-w-xs leading-relaxed">
+            Custom athletic apparel, teamwear, and private-label manufacturing built with precision in Sialkot, Pakistan.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-silver-light">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-silver">
+            <li><a href="#capabilities" class="hover:text-bronze-light transition-colors">Capabilities</a></li>
+            <li><a href="#products" class="hover:text-bronze-light transition-colors">Product Catalog</a></li>
+            <li><a href="#process" class="hover:text-bronze-light transition-colors">Manufacturing Process</a></li>
+            <li><a href="#about" class="hover:text-bronze-light transition-colors">About XAM Sports</a></li>
+            <li><a href="#contact" class="hover:text-bronze-light transition-colors">Request a Quote</a></li>
+          </ul>
+        </div>
+
+        <!-- Location & Social -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-silver-light">Connect</h4>
+          <p class="text-sm text-silver flex items-center gap-2">
+            <svg class="w-4 h-4 text-bronze-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Sialkot, Pakistan
+          </p>
+          <a
+            href="https://instagram.com/xamsports.mfg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm text-bronze-light hover:text-white transition-colors font-medium"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+            @xamsports.mfg
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-silver/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver-dark">
+        <p>&copy; <span id="current-year">2026</span> XAM Sports. All rights reserved.</p>
+        <p>Custom Athletic Apparel & Teamwear Manufacturer • Sialkot, Pakistan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dynamic footer year
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('
